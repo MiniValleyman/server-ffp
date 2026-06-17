@@ -15,7 +15,7 @@ D=$W/pkg
 cd $W
 tar xf $X/$PN-$PV.tar*
 cd $PN-$PV
-for p in $X/patches/readline*-???; do
+for p in $X/patches/readline83-00*; do
 	patch -p0 -i $p
 done
 

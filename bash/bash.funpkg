@@ -15,7 +15,7 @@ D=$W/pkg
 cd $W
 tar xf $X/$PN-$PV.tar*
 cd $PN-$PV
-for p in $X/patches/bash*-???; do
+for p in $X/patches/bash53-0*; do
 	patch -p0 -i $p
 done
 
@@ -32,7 +32,8 @@ CFLAGS="$FFP_CFLAGS" LDFLAGS="$FFP_LDFLAGS_RPATH" \
 	--host=$GNU_HOST \
 	--disable-nls \
 	--without-bash-malloc \
-	--with-installed-readline
+	--with-installed-readline \
+	--enable-static-link
 
 make
 make DESTDIR=$D install

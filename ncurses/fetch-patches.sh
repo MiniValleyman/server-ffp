@@ -1,4 +1,4 @@
 #!/bin/sh
 
-lftp -c "mirror -rp ftp://invisible-island.net/ncurses/5.9/ patches"
+lftp -c "mirror -rp https://invisible-island.net/archives/ncurses/6.6/ patches"
 

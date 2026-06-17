@@ -20,9 +20,11 @@ sed -i "/^MANDIR/ s@=.*@=$mandir@" Makefile.org
 
 sed -i "/^my \$shared_ldflag =/ s@=.*@= \"$FFP_LDFLAGS\";@" Configure
 
-$CONFIG_SHELL ./config \
+CFLAGS="$FFP_CFLAGS -DOPENSSL_NO_DEPRECATED" $CONFIG_SHELL ./config \
         --prefix=/ffp \
         --openssldir=/ffp/etc/ssl \
+        --static
+        -static \
         no-idea no-rc5 shared
 
 make
