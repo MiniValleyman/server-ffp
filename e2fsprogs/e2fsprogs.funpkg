@@ -14,7 +14,8 @@ case "$FFP_ARCH" in
 esac
 
 X=$(pwd)
-W=$(mktemp -t -d $PN.XXXXXX)
+mkdir -p $X/build
+W=$X/build
 D=$W/pkg
 
 cd $W
